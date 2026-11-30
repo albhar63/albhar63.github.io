@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>المدوّنة | Mohamed Omar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="مقالات احترافية في التصميم البصري والهوية التجارية والتغليف والطباعة، بقلم محمد عمر | Articles on visual identity, branding and packaging by Mohamed Omar.">
+  <link rel="canonical" href="https://albhar63.github.io/blog/">
+  <meta property="og:title" content="المدوّنة | Mohamed Omar">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://albhar63.github.io/blog/">
+  <style>
+    body { font-family: 'Cairo', sans-serif; }
+    #jump { display:none; }
+    @media (max-width:767px){ #jump{ display:flex; gap:.5rem; position:sticky; top:0; z-index:10; background:#111827ee; padding:.5rem; justify-content:center; } }
+    #jump a{ background:#06b6d4; color:#000; font-weight:700; padding:.35rem 1rem; border-radius:.5rem; }
+    .dyn-card h3 a{ color:inherit; }
+  </style>
+</head>
+<body class="bg-gray-900 text-gray-200 leading-relaxed">
+  
+   <canvas id="waveBg" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;"></canvas>
+  
+  <header class="text-center py-16 px-4">
+    <div class="bg-gray-800 border-2 border-cyan-400 rounded-2xl inline-block px-8 py-4 mb-6">
+      <h1 class="text-3xl md:text-4xl font-bold text-cyan-300">المدوّنة</h1>
+    </div>
+    <p class="text-lg max-w-2xl mx-auto text-gray-300">
+      مقالات احترافية في التصميم البصري، الهوية التجارية، البراندنج، والتغليف.
+    </p>
+  </header>
+
+  <div id="jump"><a href="#ar">العربية</a><a href="#en">English</a></div>
+  <!-- مقالات ثنائية العمود -->
+  <main class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="flex flex-col md:flex-row gap-12">
+
+      <!-- العمود الأيمن: العربية -->
+      <section class="md:w-1/2" id="ar">
+        <h2 class="text-2xl font-bold mb-6 text-cyan-400 text-right">العربية</h2>
+        <div id="dyn-ar"></div>
+
+        <article class="mb-8 pb-6 border-b border-gray-800">
+          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
+            <h3 class="text-xl">تصميم الشعار: بين البساطة والهوية</h3>
+          </div>
+          <p class="text-lg mb-4 text-right">استراتيجيات تصميم شعارات تدوم لعقود، مع دراسات حالة من مشاريع حقيقية.</p>
+          <a href="ar/logo-design.html" class="inline-block font-bold text-cyan-400 hover:underline">اقرأ أكثر →</a>
+        </article>
+
+        <article class="mb-8 pb-6 border-b border-gray-800">
+          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
+            <h3 class="text-xl">الهوية البصرية: لغة العلامة التجارية</h3>
+          </div>
+          <p class="text-lg mb-4 text-right">كيف تبني نظامًا بصريًّا متماسكًا يتحدث باسم علامتك دون كلمات.</p>
+          <a href="ar/visual-identity.html" class="inline-block font-bold text-cyan-400 hover:underline">اقرأ أكثر →</a>
+        </article>
+
+        <article class="mb-8 pb-6 border-b border-gray-800">
+          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
+            <h3 class="text-xl">تصميم محتوى السوشيال ميديا</h3>
+          </div>
+          <p class="text-lg mb-4 text-right">من الاستراتيجية إلى التنفيذ: كيف تصنع محتوى بصري يجذب ويبقى.</p>
+          <a href="ar/social-media-design.html" class="inline-block font-bold text-cyan-400 hover:underline">اقرأ أكثر →</a>
+        </article>
+
+        <article class="mb-8 pb-6 border-b border-gray-800">
+          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
+            <h3 class="text-xl">تغليف المنتجات: الصندوق الأول للعلامة</h3>
+          </div>
+          <p class="text-lg mb-4 text-right">كيف يصبح التغليف جزءًا من تجربة العميل وليس مجرد غطاء.</p>
+          <a href="ar/product-packaging.html" class="inline-block font-bold text-cyan-400 hover:underline">اقرأ أكثر →</a>
+        </article>
+
+        <article class="mb-8 pb-6 border-b border-gray-800">
+          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
+            <h3 class="text-xl">الهوية للبزنس الناشئ</h3>
+          </div>
+          <p class="text-lg mb-4 text-right">دليل المصمم لمساعدة الشركات الناشئة على الظهور بقوة منذ اليوم الأول.</p>
+          <a href="ar/branding-for-startups.html" class="inline-block font-bold text-cyan-400 hover:underline">اقرأ أكثر →</a>
+        </article>
+
+        <article class="mb-8 pb-6 border-b border-gray-800">
+          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
+            <h3 class="text-xl">الطباعة والتطبيقات الورقية</h3>
+          </div>
+          <p class="text-lg mb-4 text-right">من الكروت الشخصية إلى الكتالوجات: فن التصميم للعالم الملموس.</p>
+          <a href="ar/print-stationery.html" class="inline-block font-bold text-cyan-400 hover:underline">اقرأ أكثر →</a>
+        </article>
+      </section>
+
+      <!-- العمود الأيسر: الإنجليزية -->
+      <section class="md:w-1/2" dir="ltr" id="en">
+        <h2 class="text-2xl font-bold mb-6 text-cyan-400 text-left">English</h2>
+        <div id="dyn-en"></div>
+
+        <article class="mb-8 pb-6 border-b border-gray-800">
+          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
+            <h3 class="text-xl">Logo Design: Simplicity & Identity</h3>
+          </div>
+          <p class="text-lg mb-4 text-left">Timeless logo strategies with real client case studies.</p>
+          <a href="en/logo-design.html" class="inline-block font-bold text-cyan-400 hover:underline">Read more →</a>
+        </article>
+
+        <article class="mb-8 pb-6 border-b border-gray-800">
+          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
+            <h3 class="text-xl">Visual Identity: The Brand’s Visual Language</h3>
+          </div>
+          <p class="text-lg mb-4 text-left">How to build a cohesive visual system that speaks for your brand.</p>
+          <a href="en/visual-identity.html" class="inline-block font-bold text-cyan-400 hover:underline">Read more →</a>
+        </article>
+
+        <article class="mb-8 pb-6 border-b border-gray-800">
+          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
+            <h3 class="text-xl">Social Media Design</h3>
+          </div>
+          <p class="text-lg mb-4 text-left">From strategy to execution: creating visual content that engages and lasts.</p>
+          <a href="en/social-media-design.html" class="inline-block font-bold text-cyan-400 hover:underline">Read more →</a>
+        </article>
+
+        <article class="mb-8 pb-6 border-b border-gray-800">
+          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
+            <h3 class="text-xl">Product Packaging: The First Brand Touchpoint</h3>
+          </div>
+          <p class="text-lg mb-4 text-left">How packaging becomes part of the customer experience, not just a cover.</p>
+          <a href="en/product-packaging.html" class="inline-block font-bold text-cyan-400 hover:underline">Read more →</a>
+        </article>
+
+        <article class="mb-8 pb-6 border-b border-gray-800">
+          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
+            <h3 class="text-xl">Branding for Startups</h3>
+          </div>
+          <p class="text-lg mb-4 text-left">A designer’s guide to helping startups launch with visual confidence.</p>
+          <a href="en/branding-for-startups.html" class="inline-block font-bold text-cyan-400 hover:underline">Read more →</a>
+        </article>
+
+        <article class="mb-8 pb-6 border-b border-gray-800">
+          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
+            <h3 class="text-xl">Print & Stationery Design</h3>
+          </div>
+          <p class="text-lg mb-4 text-left">From business cards to catalogs: the art of tangible design.</p>
+          <a href="en/print-stationery.html" class="inline-block font-bold text-cyan-400 hover:underline">Read more →</a>
+        </article>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="text-center pb-10">
+    <a href="../index.html" class="text-cyan-400 hover:underline font-medium">← العودة إلى الموقع</a>
+  </div>
+<script src="posts/parser.js"></script>
+<script>
+// المقالات الجديدة: تتحمل تلقائيا من blog/posts/list.txt
+(async function(){
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  try{
+    const v='?v='+Date.now();
+    const list=(await (await fetch('posts/list.txt'+v)).text()).split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));
+    const posts=[];
+    for(const slug of list){
+      try{const r=await fetch('posts/'+slug+'.txt'+v); if(r.ok) posts.push(parsePost(slug,await r.text()));}catch(e){}
+    }
+    posts.sort((a,b)=>b.date.localeCompare(a.date));
+    for(const lang of ['ar','en']){
+      const box=document.getElementById('dyn-'+lang); if(!box) continue;
+      box.innerHTML=posts.filter(p=>p[lang]).map(p=>{
+        const d=p[lang], ar=lang==='ar';
+        return '<article class="dyn-card mb-8 pb-6 border-b border-gray-800"><div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3"><h3 class="text-xl">'+esc(d.title)+'</h3></div><p class="text-lg mb-4 '+(ar?'text-right':'text-left')+'">'+esc(d.summary||'')+'</p><a href="post.html?p='+encodeURIComponent(p.slug)+'&lang='+lang+'" class="inline-block font-bold text-cyan-400 hover:underline">'+(ar?'اقرأ أكثر →':'Read more →')+'</a></article>';
+      }).join('');
+    }
+  }catch(e){}
+})();
+</script>
+<script>
+  const canvas = document.getElementById('waveBg');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  // عدد النقاط
+  const dots = [];
+  const dotCount = 100; // عدّل العدد حسب الكثافة المطلوبة
+  const colors = ['#00bcd4', '#0097a7', '#00796b']; // ألوان فاتحة/زرقاء (يمكنك تغييرها)
+
+  class Dot {
+    constructor() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.vx = (Math.random() - 0.5) * 0.5;
+      this.vy = (Math.random() - 0.5) * 0.5;
+      this.radius = Math.random() * 2 + 0.5;
+      this.color = colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+
+      // ارتداد عند الحواف
+      if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+      if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+    }
+
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fillStyle = this.color;
+      ctx.fill();
+    }
+  }
+
+  // إنشاء النقاط
+  for (let i = 0; i < dotCount; i++) {
+    dots.push(new Dot());
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    dots.forEach(dot => {
+      dot.update();
+      dot.draw();
+    });
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+
+  // تحديث الحجم عند تغيير نافذة المتصفح
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+</body>
+</html>
