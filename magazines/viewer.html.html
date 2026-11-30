@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصفح المجلة | Mohamed Omar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+        
+        * { box-sizing: border-box; }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        
+        .book-wrapper { display:flex; justify-content:center; align-items:center; padding:20px; margin-top:80px; margin-bottom:100px; min-height:calc(100vh - 200px); }
+        #book { transition: transform .45s ease; filter: drop-shadow(0 20px 40px rgba(0,0,0,.55)); }
+        .page-img { width:100%; height:100%; background:#fff; overflow:hidden; }
+        .page-img img { width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; user-select:none; }
+        
+        .loading {
+            position: fixed;
+            inset: 0;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: opacity 0.5s;
+        }
+        
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .nav-btn {
+            transition: all 0.3s;
+            background: rgba(6, 182, 212, 0.1);
+            border: 2px solid rgba(6, 182, 212, 0.3);
+        }
+        
+        .nav-btn:hover:not(:disabled) {
+            background: rgba(6, 182, 212, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .error-box {
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid rgba(239, 68, 68, 0.3);
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+</head>
+<body>
+
+    <div id="loading" class="loading">
+        <div class="text-center">
+            <div class="inline-block w-16 h-16 border-4 border-cyan-400 border-t-transparent rounded-full animate-spin mb-4"></div>
+            <p class="text-cyan-400 text-2xl font-bold">جاري تحميل المجلة...</p>
+            <p id="loadingStatus" class="text-gray-400 text-sm mt-2">جاري قراءة قائمة الصفحات...</p>
+        </div>
+    </div>
+
+    <div id="errorMessage" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90">
+        <div class="error-box rounded-2xl p-8 max-w-md text-center">
+            <svg class="w-16 h-16 text-red-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+            <h3 class="text-white text-xl font-bold mb-2">تعذر تحميل المجلة</h3>
+            <p id="errorText" class="text-gray-400 mb-6">حدث خطأ</p>
+            <button onclick="location.reload()" class="bg-cyan-500 hover:bg-cyan-600 text-white px-6 py-3 rounded-xl font-bold transition-colors mb-3">
+                إعادة المحاولة
+            </button>
+            <br>
+            <a href="../index.html#all-magazines-sec" class="text-cyan-400 hover:text-cyan-300">
+                العودة للموقع
+            </a>
+        </div>
+    </div>
+
+    <div class="fixed top-0 left-0 right-0 bg-gray-900/95 backdrop-blur-md border-b border-cyan-500/30 z-40 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="../index.html#all-magazines-sec" class="text-cyan-400 hover:text-cyan-300 flex items-center gap-2 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                <span class="hidden sm:inline font-bold">العودة للموقع</span>
+            </a>
+            
+            <h1 id="magazineTitle" class="text-white font-bold text-lg md:text-xl">تصفح المجلة</h1>
+            
+            <div class="flex items-center gap-3">
+                <button onclick="prevPage()" id="prevBtn" class="nav-btn text-cyan-400 p-2 rounded-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+                
+                <span id="pageIndicator" dir="ltr" class="text-gray-300 text-sm font-mono bg-gray-800 px-4 py-2 rounded-full">
+                    1 / 1
+                </span>
+                
+                <button onclick="nextPage()" id="nextBtn" class="nav-btn text-cyan-400 p-2 rounded-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="book-wrapper"><div id="book"></div></div>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-gray-900/95 backdrop-blur-md border-t border-cyan-500/30 z-40 px-6 py-4">
+        <div class="max-w-3xl mx-auto flex items-center justify-center gap-4">
+            <input 
+                dir="ltr"
+                type="range" 
+                id="pageSlider" 
+                min="0" 
+                max="1" 
+                value="0"
+                class="w-48 sm:w-64 accent-cyan-400"
+                oninput="goToPage(this.value)"
+            >
+            <button onclick="toggleFullscreen()" class="nav-btn text-cyan-400 p-2 rounded-lg" title="ملء الشاشة">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const magazineName = urlParams.get('magazine') || 'sun-kids';
+
+        const MAGAZINE_CONFIG = {
+            folder: `./${magazineName}/`,
+            pages: [],
+            title: magazineName
+        };
+
+        let totalPages = 0;
+        let pageImages = [];
+        let flip = null;
+        const loadingScreen = document.getElementById('loading');
+        const loadingStatus = document.getElementById('loadingStatus');
+        const errorMessage = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+
+        function showError(message) {
+            loadingScreen.classList.add('hidden');
+            errorText.textContent = message;
+            errorMessage.classList.remove('hidden');
+            console.error('Error:', message);
+        }
+
+        async function loadPagesList() {
+            loadingStatus.textContent = 'جاري قراءة قائمة الصفحات...';
+            
+            try {
+                const response = await fetch(`${MAGAZINE_CONFIG.folder}pages.txt`);
+                if (!response.ok) throw new Error('لم يتم العثور على ملف pages.txt');
+                
+                const text = await response.text();
+                const pages = text.split('\n')
+                    .map(p => p.trim())
+                    .filter(p => p !== '' && !p.startsWith('#'));
+                
+                if (pages.length === 0) throw new Error('ملف pages.txt فارغ');
+                
+                MAGAZINE_CONFIG.pages = pages;
+                totalPages = pages.length;
+                loadingStatus.textContent = `تم العثور على ${pages.length} صفحة. جاري التحميل...`;
+                return true;
+            } catch (error) {
+                showError(`تعذر قراءة قائمة الصفحات: ${error.message}`);
+                return false;
+            }
+        }
+
+        // تحميل الصور بنفس ترتيب pages.txt (مش ترتيب انتهاء التحميل)
+        async function loadAllImages() {
+            loadingStatus.textContent = 'جاري تحميل الصور...';
+            pageImages = await Promise.all(MAGAZINE_CONFIG.pages.map(page => new Promise(resolve => {
+                const img = new Image();
+                const fullPath = `${MAGAZINE_CONFIG.folder}${page}`;
+                img.onload = () => resolve({ src: fullPath, w: img.naturalWidth, h: img.naturalHeight });
+                img.onerror = () => resolve(null);
+                img.src = fullPath;
+            })));
+        }
+
+        // مجلة عربية: الغلاف على اليمين والقلب من اليمين لليسار.
+        // المكتبة بتقلب من الشمال لليمين، فبنعكس ترتيب الصفحات ونبدأ من آخر فهرس (الغلاف).
+        let offset = 0;   // 1 لو عدد الصفحات فردي (بنضيف صفحة فاضية في الأول)
+        let L = 0;        // عدد الصفحات بعد العكس
+        const idxOf = n => totalPages - 1 - n + offset;       // رقم الصفحة (من 0) -> فهرس المكتبة
+        const logicalOf = i => totalPages - 1 - (i - offset); // العكس
+
+        function buildBook() {
+            const first = pageImages.find(p => p) || { w: 3, h: 4 };
+            const ratio = first.w / first.h;
+            const isMobile = window.innerWidth <= 768;
+            const maxH = window.innerHeight - 230;
+            const maxW = isMobile ? window.innerWidth - 40 : (window.innerWidth - 80) / 2;
+            const pageH = Math.min(maxH, maxW / ratio);
+            const pageW = pageH * ratio;
+
+            const list = pageImages.map((p, i) => ({ p, i })).reverse();
+            offset = (totalPages % 2 === 1) ? 1 : 0;
+            if (offset) list.unshift({ p: null, i: -1 });
+            L = list.length;
+
+            const bookEl = document.getElementById('book');
+            bookEl.innerHTML = '';
+            list.forEach(({ p, i }) => {
+                const d = document.createElement('div');
+                d.className = 'page-img';
+                d.innerHTML = p ? `<img src="${p.src}" alt="صفحة ${i + 1}">` : '';
+                bookEl.appendChild(d);
+            });
+
+            flip = new St.PageFlip(bookEl, {
+                width: Math.round(pageW), height: Math.round(pageH),
+                size: 'fixed',
+                showCover: true,
+                usePortrait: isMobile,
+                maxShadowOpacity: 0.6,
+                flippingTime: 800,
+                drawShadow: true,
+                mobileScrollSupport: false,
+                startPage: L - 1
+            });
+            flip.loadFromHTML(bookEl.querySelectorAll('.page-img'));
+            window._pageW = Math.round(pageW);
+            flip.on('flip', updateUI);
+            // عند التقليب نرجّع الكتاب لمكانه، وعند الغلاف/الخلفية نوسّطه
+            flip.on('changeState', e => { if (e.data !== 'read') bookEl.style.transform = 'translateX(0)'; });
+            updateUI();
+        }
+
+        // رقم الصفحة المعروضة (اليمنى = الأقل رقماً)
+        function currentLogical() {
+            const i = flip.getCurrentPageIndex();
+            const portrait = flip.getOrientation() === 'portrait';
+            const r = portrait ? i : Math.min(i + 1, L - 1);
+            return Math.max(0, Math.min(totalPages - 1, logicalOf(r)));
+        }
+
+        function centerBook() {
+            const bookEl = document.getElementById('book');
+            const i = flip.getCurrentPageIndex();
+            let x = 0;
+            if (flip.getOrientation() === 'landscape') {
+                if (i === L - 1) x = window._pageW / 2;      // الغلاف (على اليسار في المكتبة) -> نوسّطه
+                else if (i === 0) x = -window._pageW / 2;    // الصفحة الأخيرة
+            }
+            bookEl.style.transform = `translateX(${x}px)`;
+        }
+
+        function updateUI() {
+            centerBook();
+            const n = currentLogical();
+            document.getElementById('pageIndicator').textContent = `${n + 1} / ${totalPages}`;
+            const slider = document.getElementById('pageSlider');
+            slider.max = totalPages - 1;
+            slider.value = n;
+            document.getElementById('prevBtn').disabled = n <= 0;
+            document.getElementById('nextBtn').disabled = n >= totalPages - 1;
+        }
+
+        // الصفحة التالية في المجلة = ناحية اليسار (فهرس أقل)
+        function nextPage() { flip.flipPrev(); }
+        function prevPage() { flip.flipNext(); }
+        function goToPage(n) { flip.flip(idxOf(parseInt(n))); }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(e => console.log(e));
+            else document.exitFullscreen();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') nextPage();
+            if (e.key === 'ArrowRight') prevPage();
+        });
+
+        let rt;
+        window.addEventListener('resize', () => {
+            clearTimeout(rt);
+            rt = setTimeout(() => { if (flip) { const n = currentLogical(); flip.destroy(); buildBook(); flip.turnToPage(idxOf(n)); updateUI(); } }, 300);
+        });
+
+        document.getElementById('magazineTitle').textContent = MAGAZINE_CONFIG.title;
+
+        (async function init() {
+            const pagesLoaded = await loadPagesList();
+            if (pagesLoaded) {
+                await loadAllImages();
+                buildBook();
+                setTimeout(() => {
+                    loadingScreen.classList.add('hidden');
+                }, 300);
+            }
+        })();
+    </script>
+</body>
+</html>
