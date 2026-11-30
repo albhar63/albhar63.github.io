@@ -3,10 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>المدوّنة | Muhammad Umar</title>
+  <title>المدوّنة | Mohamed Omar</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
-  <style>body { font-family: 'Cairo', sans-serif; }</style>
+  <meta name="description" content="مقالات احترافية في التصميم البصري والهوية التجارية والتغليف والطباعة، بقلم محمد عمر | Articles on visual identity, branding and packaging by Mohamed Omar.">
+  <link rel="canonical" href="https://albhar63.github.io/blog/">
+  <meta property="og:title" content="المدوّنة | Mohamed Omar">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://albhar63.github.io/blog/">
+  <style>
+    body { font-family: 'Cairo', sans-serif; }
+    #jump { display:none; }
+    @media (max-width:767px){ #jump{ display:flex; gap:.5rem; position:sticky; top:0; z-index:10; background:#111827ee; padding:.5rem; justify-content:center; } }
+    #jump a{ background:#06b6d4; color:#000; font-weight:700; padding:.35rem 1rem; border-radius:.5rem; }
+    .dyn-card h3 a{ color:inherit; }
+  </style>
 </head>
 <body class="bg-gray-900 text-gray-200 leading-relaxed">
   
@@ -21,13 +32,15 @@
     </p>
   </header>
 
+  <div id="jump"><a href="#ar">العربية</a><a href="#en">English</a></div>
   <!-- مقالات ثنائية العمود -->
   <main class="max-w-6xl mx-auto px-4 pb-16">
     <div class="flex flex-col md:flex-row gap-12">
 
       <!-- العمود الأيمن: العربية -->
-      <section class="md:w-1/2">
+      <section class="md:w-1/2" id="ar">
         <h2 class="text-2xl font-bold mb-6 text-cyan-400 text-right">العربية</h2>
+        <div id="dyn-ar"></div>
 
         <article class="mb-8 pb-6 border-b border-gray-800">
           <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
@@ -79,8 +92,9 @@
       </section>
 
       <!-- العمود الأيسر: الإنجليزية -->
-      <section class="md:w-1/2" dir="ltr">
+      <section class="md:w-1/2" dir="ltr" id="en">
         <h2 class="text-2xl font-bold mb-6 text-cyan-400 text-left">English</h2>
+        <div id="dyn-en"></div>
 
         <article class="mb-8 pb-6 border-b border-gray-800">
           <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
@@ -137,6 +151,29 @@
   <div class="text-center pb-10">
     <a href="../index.html" class="text-cyan-400 hover:underline font-medium">← العودة إلى الموقع</a>
   </div>
+<script src="posts/parser.js"></script>
+<script>
+// المقالات الجديدة: تتحمل تلقائيا من blog/posts/list.txt
+(async function(){
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  try{
+    const v='?v='+Date.now();
+    const list=(await (await fetch('posts/list.txt'+v)).text()).split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));
+    const posts=[];
+    for(const slug of list){
+      try{const r=await fetch('posts/'+slug+'.txt'+v); if(r.ok) posts.push(parsePost(slug,await r.text()));}catch(e){}
+    }
+    posts.sort((a,b)=>b.date.localeCompare(a.date));
+    for(const lang of ['ar','en']){
+      const box=document.getElementById('dyn-'+lang); if(!box) continue;
+      box.innerHTML=posts.filter(p=>p[lang]).map(p=>{
+        const d=p[lang], ar=lang==='ar';
+        return '<article class="dyn-card mb-8 pb-6 border-b border-gray-800"><div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3"><h3 class="text-xl">'+esc(d.title)+'</h3></div><p class="text-lg mb-4 '+(ar?'text-right':'text-left')+'">'+esc(d.summary||'')+'</p><a href="post.html?p='+encodeURIComponent(p.slug)+'&lang='+lang+'" class="inline-block font-bold text-cyan-400 hover:underline">'+(ar?'اقرأ أكثر →':'Read more →')+'</a></article>';
+      }).join('');
+    }
+  }catch(e){}
+})();
+</script>
 <script>
   const canvas = document.getElementById('waveBg');
   const ctx = canvas.getContext('2d');

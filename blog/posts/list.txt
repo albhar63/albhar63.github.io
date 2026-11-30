@@ -1,0 +1,2 @@
+# كل سطر = اسم ملف مقال (من غير .txt) داخل فولدر posts
+# Each line = one article file name (without .txt) inside the posts folder

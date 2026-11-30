@@ -1,0 +1,35 @@
+date: 2026-12-01
+image: 
+
+=== AR ===
+title: اكتب هنا عنوان المقال بالعربي
+summary: اكتب هنا سطر واحد يلخص المقال (يظهر تحت العنوان في المدونة)
+---
+اكتب هنا الفقرة الأولى. فقرة جديدة = سطر فاضي بين الفقرتين.
+
+## عنوان فرعي (علامتين # وبعدهم مسافة)
+
+فقرة تانية. ممكن تكتب كلمة **غامقة** بنجمتين من كل ناحية.
+
+- نقطة أولى
+- نقطة تانية
+
+> اقتباس مميز
+
+1. خطوة أولى
+2. خطوة تانية
+
+![وصف الصورة](image/1.png)
+
+=== EN ===
+title: Write the English title here
+summary: Write one line that sums up the article (shown under the title on the blog)
+---
+Write the first paragraph here. A blank line starts a new paragraph.
+
+## Sub heading
+
+Second paragraph with a **bold** word.
+
+- First point
+- Second point
