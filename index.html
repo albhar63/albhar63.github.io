@@ -116,37 +116,77 @@
             font-size: 1.125rem;
         }
 
-        #prevBtn, #nextBtn {
-            background: transparent;
+        /* ===== عارض صور قسم أعمالى ===== */
+        #modalImage {
+            max-width: min(94vw, 1100px);
+            max-height: 78vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 14px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7);
+            background: #0d1526;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        #modalImage.works-lb-ready {
+            opacity: 1;
+        }
+
+        #prevBtn, #nextBtn, #closeModal {
+            position: fixed;
+            background: rgba(13, 21, 38, 0.85);
             border: 2px solid #00bfff;
             color: #00bfff;
-            width: 48px;
-            height: 48px;
+            width: 46px;
+            height: 46px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 50%;
-            box-shadow: 0 0 12px rgba(0, 191, 255, 0.5);
-            transition: all 0.3s ease;
+            box-shadow: 0 0 12px rgba(0, 191, 255, 0.35);
+            transition: all 0.25s ease;
             font-size: 20px;
             font-weight: bold;
             cursor: pointer;
-            z-index: 10;
+            z-index: 60;
+            line-height: 1;
+            padding: 0;
         }
-        #prevBtn:hover, #nextBtn:hover {
-            background: rgba(0, 191, 255, 0.2);
-            color: white;
-            transform: scale(1.15);
-            box-shadow: 0 0 20px rgba(0, 191, 255, 0.8);
+        #closeModal {
+            top: 14px;
+            left: 14px;
+            font-size: 26px;
+        }
+        #prevBtn { top: 50%; right: 12px; margin-top: -23px; }
+        #nextBtn { top: 50%; left: 12px; margin-top: -23px; }
+        #prevBtn:hover, #nextBtn:hover, #closeModal:hover {
+            background: rgba(0, 191, 255, 0.25);
+            color: #ffffff;
+            box-shadow: 0 0 22px rgba(0, 191, 255, 0.8);
         }
 
         #imageCounter {
-            background: rgba(0, 0, 0, 0.6);
-            color: white;
-            padding: 4px 12px;
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(13, 21, 38, 0.85);
+            color: #7dd3fc;
+            padding: 5px 16px;
             border-radius: 20px;
             font-size: 14px;
+            border: 1px solid rgba(0, 191, 255, 0.4);
             backdrop-filter: blur(4px);
+            z-index: 60;
+        }
+
+        @media (max-width: 640px) {
+            #prevBtn, #nextBtn, #closeModal { width: 40px; height: 40px; font-size: 17px; }
+            #closeModal { font-size: 22px; }
+            #prevBtn { right: 8px; margin-top: -20px; }
+            #nextBtn { left: 8px; margin-top: -20px; }
+            #modalImage { max-height: 72vh; }
         }
 
         section {
@@ -436,11 +476,11 @@
                         <h3 class="text-cyan-400 font-bold text-lg mb-2">كتاب دورة Illustrator</h3>
                         <p class="text-gray-400 text-sm mb-5 flex-grow">مرجع شامل يغطي كل أدوات البرنامج مع تمارين عملية وتطبيقات حقيقية.</p>
                         
-                        <a href="books/illustrator-book.pdf" target="_blank" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-cyan-600/20 text-cyan-400 rounded-xl hover:bg-cyan-500 hover:text-white transition-all duration-300 text-sm font-bold border border-cyan-500/30 hover:border-cyan-400 mb-2">
+                        <a href="javascript:void(0)" onclick="openBookGate('books/illustrator-book.pdf', 'كتاب Illustrator', 'read')" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-cyan-600/20 text-cyan-400 rounded-xl hover:bg-cyan-500 hover:text-white transition-all duration-300 text-sm font-bold border border-cyan-500/30 hover:border-cyan-400 mb-2">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                             اقرأ الكتاب
                         </a>
-                        <a href="javascript:void(0)" onclick="openEmailModal('books/illustrator-book.pdf', 'كتاب Illustrator')" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-gray-800/60 text-gray-300 rounded-xl hover:bg-cyan-600 hover:text-white transition-all duration-300 text-sm font-bold border border-gray-700 hover:border-cyan-400">
+                        <a href="javascript:void(0)" onclick="openBookGate('books/illustrator-book.pdf', 'كتاب Illustrator', 'download')" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-gray-800/60 text-gray-300 rounded-xl hover:bg-cyan-600 hover:text-white transition-all duration-300 text-sm font-bold border border-gray-700 hover:border-cyan-400">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                             تحميل الكتاب
                         </a>
@@ -459,11 +499,11 @@
                         <h3 class="text-cyan-400 font-bold text-lg mb-2">كتاب دورة Photoshop</h3>
                         <p class="text-gray-400 text-sm mb-5 flex-grow">دليلك الاحترافي لمعالجة الصور، الدمج الإبداعي، وإعداد الملفات للطباعة.</p>
                         
-                        <a href="books/photoshop-book.pdf" target="_blank" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-cyan-600/20 text-cyan-400 rounded-xl hover:bg-cyan-500 hover:text-white transition-all duration-300 text-sm font-bold border border-cyan-500/30 hover:border-cyan-400 mb-2">
+                        <a href="javascript:void(0)" onclick="openBookGate('books/photoshop-book.pdf', 'كتاب Photoshop', 'read')" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-cyan-600/20 text-cyan-400 rounded-xl hover:bg-cyan-500 hover:text-white transition-all duration-300 text-sm font-bold border border-cyan-500/30 hover:border-cyan-400 mb-2">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                             اقرأ الكتاب
                         </a>
-                        <a href="javascript:void(0)" onclick="openEmailModal('books/photoshop-book.pdf', 'كتاب Photoshop')" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-gray-800/60 text-gray-300 rounded-xl hover:bg-cyan-600 hover:text-white transition-all duration-300 text-sm font-bold border border-gray-700 hover:border-cyan-400">
+                        <a href="javascript:void(0)" onclick="openBookGate('books/photoshop-book.pdf', 'كتاب Photoshop', 'download')" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-gray-800/60 text-gray-300 rounded-xl hover:bg-cyan-600 hover:text-white transition-all duration-300 text-sm font-bold border border-gray-700 hover:border-cyan-400">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                             تحميل الكتاب
                         </a>
@@ -482,11 +522,11 @@
                         <h3 class="text-cyan-400 font-bold text-lg mb-2">كتاب دورة InDesign</h3>
                         <p class="text-gray-400 text-sm mb-5 flex-grow">المرجع الكامل لتنسيق الكتب، المجلات، والملفات متعددة الصفحات باحترافية.</p>
                         
-                        <a href="books/indesign-book.pdf" target="_blank" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-cyan-600/20 text-cyan-400 rounded-xl hover:bg-cyan-500 hover:text-white transition-all duration-300 text-sm font-bold border border-cyan-500/30 hover:border-cyan-400 mb-2">
+                        <a href="javascript:void(0)" onclick="openBookGate('books/indesign-book.pdf', 'كتاب InDesign', 'read')" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-cyan-600/20 text-cyan-400 rounded-xl hover:bg-cyan-500 hover:text-white transition-all duration-300 text-sm font-bold border border-cyan-500/30 hover:border-cyan-400 mb-2">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                             اقرأ الكتاب
                         </a>
-                        <a href="javascript:void(0)" onclick="openEmailModal('books/indesign-book.pdf', 'كتاب InDesign')" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-gray-800/60 text-gray-300 rounded-xl hover:bg-cyan-600 hover:text-white transition-all duration-300 text-sm font-bold border border-gray-700 hover:border-cyan-400">
+                        <a href="javascript:void(0)" onclick="openBookGate('books/indesign-book.pdf', 'كتاب InDesign', 'download')" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-gray-800/60 text-gray-300 rounded-xl hover:bg-cyan-600 hover:text-white transition-all duration-300 text-sm font-bold border border-gray-700 hover:border-cyan-400">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                             تحميل الكتاب
                         </a>
@@ -505,11 +545,11 @@
                         <h3 class="text-cyan-400 font-bold text-lg mb-2">التصميم التجاري والإعلان</h3>
                         <p class="text-gray-400 text-sm mb-5 flex-grow">أساسيات بناء الهوية البصرية، سيكولوجية الألوان، وتصميم الإعلانات المؤثرة.</p>
                         
-                        <a href="books/commercial-book.pdf" target="_blank" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-cyan-600/20 text-cyan-400 rounded-xl hover:bg-cyan-500 hover:text-white transition-all duration-300 text-sm font-bold border border-cyan-500/30 hover:border-cyan-400 mb-2">
+                        <a href="javascript:void(0)" onclick="openBookGate('books/commercial-book.pdf', 'كتاب التصميم التجاري', 'read')" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-cyan-600/20 text-cyan-400 rounded-xl hover:bg-cyan-500 hover:text-white transition-all duration-300 text-sm font-bold border border-cyan-500/30 hover:border-cyan-400 mb-2">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                             اقرأ الكتاب
                         </a>
-                        <a href="javascript:void(0)" onclick="openEmailModal('books/commercial-book.pdf', 'كتاب التصميم التجاري')" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-gray-800/60 text-gray-300 rounded-xl hover:bg-cyan-600 hover:text-white transition-all duration-300 text-sm font-bold border border-gray-700 hover:border-cyan-400">
+                        <a href="javascript:void(0)" onclick="openBookGate('books/commercial-book.pdf', 'كتاب التصميم التجاري', 'download')" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-gray-800/60 text-gray-300 rounded-xl hover:bg-cyan-600 hover:text-white transition-all duration-300 text-sm font-bold border border-gray-700 hover:border-cyan-400">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                             تحميل الكتاب
                         </a>
@@ -521,124 +561,184 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- نافذة طلب البريد الإلكتروني | Email Modal -->
+    <!-- نافذة الاشتراك والبريد قبل الكتاب | Books Gate -->
     <!-- ========================================== -->
-    <div id="emailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeEmailModal()"></div>
-        
-        <div class="relative bg-gray-900 border border-cyan-500/30 rounded-2xl p-8 max-w-md w-full shadow-2xl shadow-cyan-900/50 transform transition-all">
-            <button onclick="closeEmailModal()" class="absolute top-4 left-4 text-gray-400 hover:text-cyan-400 transition-colors">
+    <div id="bookGateModal" class="fixed inset-0 hidden items-center justify-center p-4" style="z-index: 2147483000;">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeBookGate()"></div>
+
+        <div class="relative bg-gray-900 border border-cyan-500/30 rounded-2xl p-6 md:p-8 max-w-md w-full shadow-2xl shadow-cyan-900/50 transform transition-all max-h-[90vh] overflow-y-auto">
+            <button onclick="closeBookGate()" class="absolute top-4 left-4 text-gray-400 hover:text-cyan-400 transition-colors">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
 
-            <div class="text-center mb-6">
+            <div class="text-center mb-5">
                 <div class="inline-flex items-center justify-center w-16 h-16 bg-cyan-500/20 rounded-full mb-4">
-                    <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                    </svg>
+                    <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                 </div>
-                <h3 class="text-2xl font-bold text-white mb-2">تحميل الكتاب</h3>
-                <p class="text-gray-400 text-sm">أدخل بريدك الإلكتروني لتحميل الكتاب مجاناً</p>
+                <h3 class="text-2xl font-bold text-white mb-2">الكتاب مجاني</h3>
+                <p class="text-gray-400 text-sm">سيب بريدك الإلكتروني واشترك في القناة، والكتاب هيتفتح لك على طول</p>
+                <p id="gateBookName" class="text-cyan-400 text-sm font-bold mt-2"></p>
             </div>
 
-            <form id="emailForm" onsubmit="handleEmailSubmit(event)" class="space-y-4">
+            <div class="space-y-4">
                 <div>
-                    <label class="block text-gray-300 text-sm font-medium mb-2">البريد الإلكتروني</label>
-                    <input 
-                        type="email" 
-                        id="userEmail" 
-                        required
+                    <label class="block text-gray-300 text-sm font-medium mb-2">1- بريدك الإلكتروني</label>
+                    <input
+                        type="email"
+                        id="gateEmail"
                         placeholder="example@email.com"
                         class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all"
                     >
-                    <p id="emailError" class="text-red-400 text-xs mt-1 hidden">يرجى إدخال بريد إلكتروني صحيح</p>
+                    <p id="gateEmailError" class="text-red-400 text-xs mt-1 hidden">يرجى إدخال بريد إلكتروني صحيح</p>
                 </div>
 
-                <button type="submit" class="w-full py-3 bg-gradient-to-r from-cyan-600 to-cyan-400 text-white font-bold rounded-xl hover:from-cyan-500 hover:to-cyan-300 transition-all duration-300 shadow-lg shadow-cyan-900/50 hover:shadow-cyan-500/50">
-                    تحميل الكتاب الآن
-                </button>
-            </form>
+                <div>
+                    <label class="block text-gray-300 text-sm font-medium mb-2">2- اشترك في القناة</label>
+                    <button type="button" id="gateSubscribeBtn" onclick="gateSubscribeClick()" class="w-full py-3 bg-red-600 text-white font-bold rounded-xl hover:bg-red-500 transition-all duration-300 shadow-lg shadow-red-900/50 inline-flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        فتح القناة والاشتراك
+                    </button>
+                </div>
 
-            <p class="text-gray-500 text-xs text-center mt-4">🔒 لن نشارك بريدك مع أي طرف ثالث</p>
+                <button type="button" id="gateConfirmBtn" onclick="gateConfirmClick()" disabled class="w-full py-3 bg-gradient-to-r from-cyan-600 to-cyan-400 text-white font-bold rounded-xl transition-all duration-300 shadow-lg shadow-cyan-900/50 opacity-50 cursor-not-allowed">
+                    <span id="gateConfirmText">اشتركت، افتح الكتاب</span>
+                </button>
+            </div>
+
+            <p class="text-gray-500 text-xs text-center mt-4">لن نشارك بريدك مع أي طرف ثالث</p>
         </div>
     </div>
 
-    <!-- كود الجافاسكريبت الخاص بالنافذة -->
+    <!-- كود الجافاسكريبت الخاص بنافذة الكتب -->
     <script>
-        let currentDownloadLink = '';
-        let currentBookName = '';
+        var gateBookLink = '';
+        var gateBookTitle = '';
+        var gateBookAction = 'read';
+        var gateSubscribedAt = 0;
+        var gateUnlockTimer = null;
 
-        function openEmailModal(bookLink, bookName) {
-            const savedEmail = localStorage.getItem('userEmail');
-            
-            // إذا كان الزائر قد أدخل إيميله سابقاً، حمل الملف مباشرة
-            if (savedEmail) {
-                window.open(bookLink, '_blank');
+        function gateIsUnlocked() {
+            return localStorage.getItem('insidprint_subscribed') === '1' && !!localStorage.getItem('userEmail');
+        }
+
+        function gateValidEmail() {
+            var email = document.getElementById('gateEmail').value.trim();
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function openBookGate(bookLink, bookName, action) {
+            if (gateIsUnlocked()) {
+                gateDeliver(bookLink, action);
                 return;
             }
-            
-            currentDownloadLink = bookLink;
-            currentBookName = bookName;
-            
-            const modal = document.getElementById('emailModal');
+            gateBookLink = bookLink;
+            gateBookTitle = bookName;
+            gateBookAction = action;
+            gateSubscribedAt = 0;
+            if (gateUnlockTimer) { clearInterval(gateUnlockTimer); gateUnlockTimer = null; }
+
+            document.getElementById('gateBookName').textContent = bookName;
+            var emailInput = document.getElementById('gateEmail');
+            emailInput.value = localStorage.getItem('userEmail') || '';
+            document.getElementById('gateEmailError').classList.add('hidden');
+            gateUpdateConfirmState();
+
+            var modal = document.getElementById('bookGateModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            document.body.style.overflow = 'hidden'; // منع التمرير في الخلفية
+            document.body.style.overflow = 'hidden';
         }
 
-        function closeEmailModal() {
-            const modal = document.getElementById('emailModal');
+        function closeBookGate() {
+            var modal = document.getElementById('bookGateModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-            document.body.style.overflow = 'auto'; // إعادة التمرير
-            document.getElementById('emailError').classList.add('hidden');
+            document.body.style.overflow = 'auto';
         }
 
-        function handleEmailSubmit(event) {
-            event.preventDefault();
-            
-            const email = document.getElementById('userEmail').value;
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            
-            if (!emailRegex.test(email)) {
-                document.getElementById('emailError').classList.remove('hidden');
+        function gateUpdateConfirmState() {
+            var btn = document.getElementById('gateConfirmBtn');
+            var ready = gateSubscribedAt > 0 && (Date.now() - gateSubscribedAt >= 4000) && gateValidEmail();
+            btn.disabled = !ready;
+            btn.classList.toggle('opacity-50', !ready);
+            btn.classList.toggle('cursor-not-allowed', !ready);
+        }
+
+        function gateSubscribeClick() {
+            window.open('https://www.youtube.com/@insidprint', '_blank');
+            gateSubscribedAt = Date.now();
+            var text = document.getElementById('gateConfirmText');
+            if (gateUnlockTimer) { clearInterval(gateUnlockTimer); }
+            gateUnlockTimer = setInterval(function() {
+                var remain = Math.ceil((4000 - (Date.now() - gateSubscribedAt)) / 1000);
+                if (remain > 0) {
+                    text.textContent = 'اشتركت، افتح الكتاب (' + remain + ')';
+                } else {
+                    text.textContent = 'اشتركت، افتح الكتاب';
+                    clearInterval(gateUnlockTimer);
+                    gateUnlockTimer = null;
+                }
+                gateUpdateConfirmState();
+            }, 250);
+            gateUpdateConfirmState();
+        }
+
+        function gateConfirmClick() {
+            if (!gateValidEmail()) {
+                document.getElementById('gateEmailError').classList.remove('hidden');
                 return;
             }
+            if (!(gateSubscribedAt > 0 && (Date.now() - gateSubscribedAt >= 4000))) {
+                return;
+            }
+            var email = document.getElementById('gateEmail').value.trim();
 
-            // حفظ الإيميل في متصفح الزائر
             localStorage.setItem('userEmail', email);
-            localStorage.setItem('downloadDate', new Date().toISOString());
+            localStorage.setItem('insidprint_subscribed', '1');
+            localStorage.setItem('subscribeDate', new Date().toISOString());
 
-            // إرسال البيانات إلى Formspree الخاص بك
-            const formspreeURL = 'https://formspree.io/f/mgvppkoj';
-            
+            var formspreeURL = 'https://formspree.io/f/mgvppkoj';
             fetch(formspreeURL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     email: email,
-                    book: currentBookName,
+                    book: gateBookTitle,
+                    action: gateBookAction === 'download' ? 'تحميل الكتاب' : 'قراءة الكتاب',
+                    source: 'books-subscribe-gate',
                     date: new Date().toLocaleString('ar-EG')
                 })
-            }).then(response => {
-                if (response.ok) {
-                    console.log("تم إرسال الإيميل بنجاح");
-                }
-            }).catch(error => console.error('Formspree error:', error));
+            }).catch(function(error) { console.error('Formspree error:', error); });
 
-            // فتح رابط التحميل
-            window.open(currentDownloadLink, '_blank');
-            
-            closeEmailModal();
-            alert('✅ تم تحميل الكتاب بنجاح! شكراً لك.');
+            var link = gateBookLink, action = gateBookAction;
+            closeBookGate();
+            gateDeliver(link, action);
         }
+
+        function gateDeliver(bookLink, action) {
+            if (action === 'download') {
+                var a = document.createElement('a');
+                a.href = bookLink;
+                a.download = bookLink.split('/').pop();
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            } else {
+                window.open(bookLink, '_blank');
+            }
+        }
+
+        document.getElementById('gateEmail').addEventListener('input', function() {
+            document.getElementById('gateEmailError').classList.add('hidden');
+            gateUpdateConfirmState();
+        });
 
         // إغلاق النافذة بزر Escape
         document.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
-                closeEmailModal();
+                closeBookGate();
             }
         });
     </script>
@@ -1094,13 +1194,11 @@
 
     <!-- Portfolio Modal -->
     <div id="projectModal" class="hidden fixed inset-0 z-50 bg-black bg-opacity-90 flex items-center justify-center p-4">
-        <div class="relative w-full max-w-4xl">
-            <button id="closeModal" class="absolute top-0 left-0 text-white text-4xl p-2 hover:text-cyan-300">&times;</button>
-            <img id="modalImage" class="w-full max-h-[80vh] object-contain rounded-xl">
-            <button id="prevBtn" class="absolute right-4 top-1/2 transform -translate-y-1/2">❮</button>
-            <button id="nextBtn" class="absolute left-4 top-1/2 transform -translate-y-1/2">❯</button>
-            <div id="imageCounter" class="absolute bottom-4 left-1/2 transform -translate-x-1/2"></div>
-        </div>
+        <button id="closeModal" aria-label="إغلاق">&times;</button>
+        <img id="modalImage" alt="صورة من الأعمال">
+        <button id="prevBtn" aria-label="الصورة السابقة">❮</button>
+        <button id="nextBtn" aria-label="الصورة التالية">❯</button>
+        <div id="imageCounter"></div>
     </div>
 
     <script>
@@ -1172,44 +1270,64 @@
 
         let currentImages = [];
         let currentIndex = 0;
+        const projectModal = document.getElementById('projectModal');
+        const modalImage = document.getElementById('modalImage');
+        const imageCounter = document.getElementById('imageCounter');
 
-        document.querySelectorAll('.portfolio-item').forEach(item => {
+        modalImage.addEventListener('load', () => modalImage.classList.add('works-lb-ready'));
+
+        document.querySelectorAll('#portfolio .portfolio-item').forEach(item => {
             item.addEventListener('click', () => {
                 const key = item.dataset.project;
                 if (!projects[key]) return;
                 currentImages = projects[key];
                 currentIndex = 0;
                 showImage();
-                document.getElementById('projectModal').classList.remove('hidden');
+                openWorksLightbox();
             });
         });
 
         function showImage() {
-            document.getElementById('modalImage').src = currentImages[currentIndex];
-            document.getElementById('imageCounter').textContent = `${currentIndex + 1} / ${currentImages.length}`;
+            modalImage.classList.remove('works-lb-ready');
+            modalImage.src = currentImages[currentIndex];
+            imageCounter.textContent = `${currentIndex + 1} / ${currentImages.length}`;
         }
 
-        document.getElementById('prevBtn').onclick = () => {
-            if (currentIndex > 0) {
-                currentIndex--;
-                showImage();
-            }
-        };
-        document.getElementById('nextBtn').onclick = () => {
-            if (currentIndex < currentImages.length - 1) {
-                currentIndex++;
-                showImage();
-            }
+        function openWorksLightbox() {
+            projectModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeWorksLightbox() {
+            projectModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        function stepImage(dir) {
+            currentIndex = (currentIndex + dir + currentImages.length) % currentImages.length;
+            showImage();
+        }
+
+        document.getElementById('prevBtn').onclick = (e) => { e.stopPropagation(); stepImage(-1); };
+        document.getElementById('nextBtn').onclick = (e) => { e.stopPropagation(); stepImage(1); };
+        document.getElementById('closeModal').onclick = (e) => { e.stopPropagation(); closeWorksLightbox(); };
+        projectModal.onclick = (e) => {
+            if (e.target === projectModal) closeWorksLightbox();
         };
 
-        document.getElementById('closeModal').onclick = () => {
-            document.getElementById('projectModal').classList.add('hidden');
-        };
-        document.getElementById('projectModal').onclick = (e) => {
-            if (e.target === document.getElementById('projectModal')) {
-                document.getElementById('projectModal').classList.add('hidden');
-            }
-        };
+        document.addEventListener('keydown', (e) => {
+            if (projectModal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeWorksLightbox();
+            else if (e.key === 'ArrowRight') stepImage(-1);
+            else if (e.key === 'ArrowLeft') stepImage(1);
+        });
+
+        let worksTouchX = null;
+        projectModal.addEventListener('touchstart', (e) => { worksTouchX = e.changedTouches[0].clientX; }, { passive: true });
+        projectModal.addEventListener('touchend', (e) => {
+            if (worksTouchX === null) return;
+            const dx = e.changedTouches[0].clientX - worksTouchX;
+            if (Math.abs(dx) > 40) stepImage(dx > 0 ? -1 : 1);
+            worksTouchX = null;
+        }, { passive: true });
 
         document.getElementById('contact-form').onsubmit = (e) => {
             e.preventDefault();
