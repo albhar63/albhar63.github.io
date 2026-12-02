@@ -742,7 +742,13 @@
             m.style.display = 'flex';
             document.body.style.overflow = 'hidden';
             loadPdfJs().then(function() {
-                return pdfjsLib.getDocument(url).promise;
+                return pdfjsLib.getDocument({
+                    url: url,
+                    cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',
+                    cMapPacked: true,
+                    standardFontDataUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/standard_fonts/',
+                    disableFontFace: true
+                }).promise;
             }).then(function(pdf) {
                 st.style.display = 'none';
                 var chain = Promise.resolve();
