@@ -1,0 +1,6 @@
+    body { font-family: 'Cairo', sans-serif; }
+    #jump { display:none; }
+    @media (max-width:767px){ #jump{ display:flex; gap:.5rem; position:sticky; top:0; z-index:10; background:#111827ee; padding:.5rem; justify-content:center; } }
+    #jump a{ background:#06b6d4; color:#000; font-weight:700; padding:.35rem 1rem; border-radius:.5rem; }
+    .dyn-card h3 a{ color:inherit; }
+  

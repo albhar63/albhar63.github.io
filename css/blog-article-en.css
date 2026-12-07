@@ -1,0 +1,9 @@
+    body { font-family: 'Inter', sans-serif; }
+    blockquote {
+      border-left: 4px solid #00ffff;
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+      font-style: italic;
+      color: #e0e0e0;
+    }
+  

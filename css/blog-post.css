@@ -1,0 +1,6 @@
+    body { font-family: 'Cairo', sans-serif; }
+    html[lang=en] body { font-family: 'Inter', sans-serif; }
+    blockquote { border-right: 4px solid #00ffff; padding-right: 1.5rem; margin: 2rem 0; font-style: italic; color: #e0e0e0; }
+    html[lang=en] blockquote { border-right: 0; padding-right: 0; border-left: 4px solid #00ffff; padding-left: 1.5rem; }
+    #content { line-height: 2; }
+  

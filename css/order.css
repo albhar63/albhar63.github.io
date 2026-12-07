@@ -1,0 +1,140 @@
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+        
+        body { 
+            font-family: 'Cairo', sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* 🌌 الخلفية المتحركة */
+        .animated-bg {
+            background: linear-gradient(135deg, #000000 0%, #0a0e1a 50%, #000000 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* ✨ الجزيئات المتحركة - أكبر وأوضح */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #06b6d4;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 20s infinite linear;
+            box-shadow: 0 0 20px #06b6d4, 0 0 40px #06b6d4;
+        }
+        
+        .particle.blue {
+            background: #3b82f6;
+            box-shadow: 0 0 20px #3b82f6, 0 0 40px #3b82f6;
+        }
+        
+        .particle.large {
+            width: 10px;
+            height: 10px;
+            opacity: 0.4;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+                transform: translateY(90vh) translateX(30px) scale(1);
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(-30px) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        /* 💫 تأثير التوهج على الحدود */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #06b6d4, #3b82f6);
+            margin-top: 8px;
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+        }
+        
+        /* 🎯 كروت الأقسام */
+        .form-section {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .form-section:hover {
+            border-color: rgba(6, 182, 212, 0.6);
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        /* 📝 حقول الإدخال */
+        .form-input {
+            transition: all 0.3s ease;
+            background: rgba(15, 23, 42, 0.8);
+        }
+        
+        .form-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3);
+            border-color: #06b6d4;
+        }
+        
+        /* 🎨 زر الإرسال */
+        .submit-btn {
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            background-size: 200% 200%;
+            animation: btnGradient 3s ease infinite;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+        }
+        
+        @keyframes btnGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* 📱 تحسين الموبايل */
+        @media (max-width: 640px) {
+            .form-section {
+                padding: 1rem !important;
+            }
+        }
+    

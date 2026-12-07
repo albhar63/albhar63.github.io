@@ -1,0 +1,9 @@
+    body { font-family: 'Cairo', sans-serif; }
+    blockquote {
+      border-right: 4px solid #00ffff;
+      padding-right: 1.5rem;
+      margin: 2rem 0;
+      font-style: italic;
+      color: #e0e0e0;
+    }
+  
