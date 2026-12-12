@@ -56,16 +56,16 @@
         async function loadAllImages() {
             loadingStatus.textContent = 'جاري تحميل الصور...';
             
-            const promises = MAGAZINE_CONFIG.pages.map((page, index) => {
+            const promises = MAGAZINE_CONFIG.pages.map((page) => {
                 return new Promise((resolve) => {
                     const img = new Image();
                     const fullPath = `${MAGAZINE_CONFIG.folder}${page}`;
                     img.onload = () => {
-                        pageImages[index] = fullPath;
+                        pageImages.push(fullPath);
                         resolve();
                     };
                     img.onerror = () => {
-                        pageImages[index] = null;
+                        pageImages.push(null);
                         resolve();
                     };
                     img.src = fullPath;
@@ -88,13 +88,10 @@
             } else {
                 leftPageDiv.style.display = 'block';
                 if (leftIndex >= 0 && leftIndex < totalPages) {
-                    leftPageImg.style.visibility = '';
                     leftPageImg.src = pageImages[leftIndex] || '';
                     leftPageImg.alt = `صفحة ${leftIndex + 1}`;
                 } else {
-                    leftPageImg.removeAttribute('src');
-                    leftPageImg.style.visibility = 'hidden';
-                    leftPageImg.alt = '';
+                    leftPageImg.src = '';
                 }
             }
             
