@@ -3,9 +3,20 @@
         var gateBookAction = 'read';
         var gateSubscribedAt = 0;
         var gateUnlockTimer = null;
+        var gateMemStore = {};
+
+        // بعض المتصفحات (وضع خاص أو متصفحات داخل التطبيقات) تمنع localStorage
+        // so we fall back to memory instead of failing silently
+        function gateStorageGet(key) {
+            try { return localStorage.getItem(key); } catch (e) { return gateMemStore[key] || null; }
+        }
+        function gateStorageSet(key, value) {
+            gateMemStore[key] = value;
+            try { localStorage.setItem(key, value); } catch (e) {}
+        }
 
         function gateIsUnlocked() {
-            return localStorage.getItem('insidprint_subscribed') === '1' && !!localStorage.getItem('userEmail');
+            return gateStorageGet('insidprint_subscribed') === '1' && !!gateStorageGet('userEmail');
         }
 
         function gateValidEmail() {
@@ -26,8 +37,9 @@
 
             document.getElementById('gateBookName').textContent = bookName;
             var emailInput = document.getElementById('gateEmail');
-            emailInput.value = localStorage.getItem('userEmail') || '';
+            emailInput.value = gateStorageGet('userEmail') || '';
             document.getElementById('gateEmailError').classList.add('hidden');
+            gateEnsureHint();
             gateUpdateConfirmState();
 
             var modal = document.getElementById('bookGateModal');
@@ -43,31 +55,40 @@
             document.body.style.overflow = 'auto';
         }
 
+        // رسالة توضح للزائر الخطوة الناقصة بدل ما الزر يفضل مقفل من غير سبب
+        function gateEnsureHint() {
+            if (document.getElementById('gateHint')) return;
+            var btn = document.getElementById('gateConfirmBtn');
+            if (!btn || !btn.parentNode) return;
+            var p = document.createElement('p');
+            p.id = 'gateHint';
+            p.className = 'text-amber-400/90 text-xs mt-2';
+            btn.parentNode.insertBefore(p, btn.nextSibling);
+        }
+
+        function gateMissingSteps() {
+            var steps = [];
+            if (!gateValidEmail()) steps.push('اكتب بريدك الإلكتروني');
+            return steps;
+        }
+
         function gateUpdateConfirmState() {
             var btn = document.getElementById('gateConfirmBtn');
-            var ready = gateSubscribedAt > 0 && (Date.now() - gateSubscribedAt >= 4000) && gateValidEmail();
+            var missing = gateMissingSteps();
+            var ready = missing.length === 0;
             btn.disabled = !ready;
             btn.classList.toggle('opacity-50', !ready);
             btn.classList.toggle('cursor-not-allowed', !ready);
+            var hint = document.getElementById('gateHint');
+            if (hint) hint.textContent = ready ? '' : ('الخطوات الناقصة: ' + missing.join('، ثم '));
         }
 
+        // زر الاشتراك اختياري: يفتح القناة فقط ولا يؤثر على فتح الكتاب
         function gateSubscribeClick() {
             window.open('https://www.youtube.com/@insidprint', '_blank');
             gateSubscribedAt = Date.now();
-            var text = document.getElementById('gateConfirmText');
-            if (gateUnlockTimer) { clearInterval(gateUnlockTimer); }
-            gateUnlockTimer = setInterval(function() {
-                var remain = Math.ceil((4000 - (Date.now() - gateSubscribedAt)) / 1000);
-                if (remain > 0) {
-                    text.textContent = 'اشتركت، افتح الكتاب (' + remain + ')';
-                } else {
-                    text.textContent = 'اشتركت، افتح الكتاب';
-                    clearInterval(gateUnlockTimer);
-                    gateUnlockTimer = null;
-                }
-                gateUpdateConfirmState();
-            }, 250);
-            gateUpdateConfirmState();
+            var hint = document.getElementById('gateHint');
+            if (hint && gateValidEmail()) hint.textContent = 'اتفتحت لك صفحة القناة في تبويب جديد، والكتاب جاهز للفتح';
         }
 
         function gateConfirmClick() {
@@ -75,14 +96,11 @@
                 document.getElementById('gateEmailError').classList.remove('hidden');
                 return;
             }
-            if (!(gateSubscribedAt > 0 && (Date.now() - gateSubscribedAt >= 4000))) {
-                return;
-            }
             var email = document.getElementById('gateEmail').value.trim();
 
-            localStorage.setItem('userEmail', email);
-            localStorage.setItem('insidprint_subscribed', '1');
-            localStorage.setItem('subscribeDate', new Date().toISOString());
+            gateStorageSet('userEmail', email);
+            gateStorageSet('insidprint_subscribed', '1');
+            gateStorageSet('subscribeDate', new Date().toISOString());
 
             var formspreeURL = 'https://formspree.io/f/mgvppkoj';
             fetch(formspreeURL, {
@@ -92,6 +110,7 @@
                     email: email,
                     book: gateBookTitle,
                     action: gateBookAction === 'download' ? 'تحميل الكتاب' : 'قراءة الكتاب',
+                    channel_link_opened: gateSubscribedAt > 0 ? 'نعم' : 'لا',
                     source: 'books-subscribe-gate',
                     date: new Date().toLocaleString('ar-EG')
                 })
@@ -117,6 +136,7 @@
 
         /* قارئ الكتب داخل الصفحة (بدون زر تحميل) | In-page read-only book viewer */
         var pdfjsLoading = null;
+        var bookReaderToken = 0;
         function loadPdfJs() {
             if (window.pdfjsLib) return Promise.resolve();
             if (pdfjsLoading) return pdfjsLoading;
@@ -133,6 +153,7 @@
             return pdfjsLoading;
         }
         function openBookReader(url, title) {
+            var token = ++bookReaderToken;
             var m = document.getElementById('bookReaderModal');
             var pages = document.getElementById('bookReaderPages');
             var st = document.getElementById('bookReaderStatus');
@@ -151,13 +172,18 @@
                     disableFontFace: true
                 }).promise;
             }).then(function(pdf) {
+                if (token !== bookReaderToken) return;
                 st.style.display = 'none';
                 var chain = Promise.resolve();
                 for (var n = 1; n <= pdf.numPages; n++) {
                     (function(num) {
                         chain = chain.then(function() {
+                            if (token !== bookReaderToken) return null;
                             return pdf.getPage(num).then(function(page) {
-                                var w = Math.min(pages.clientWidth - 16, 900);
+                                if (token !== bookReaderToken) return;
+                                var avail = pages.clientWidth || (pages.parentElement && pages.parentElement.clientWidth) || window.innerWidth;
+                                var w = Math.min(avail - 16, 900);
+                                if (!(w > 100)) w = Math.min(window.innerWidth - 16, 900);
                                 var base = page.getViewport({ scale: 1 });
                                 var scale = (w / base.width);
                                 var ratio = window.devicePixelRatio || 1;
@@ -176,12 +202,14 @@
                     })(n);
                 }
                 return chain;
-            }).catch(function() {
+            }).catch(function(err) {
+                console.error('Book reader error:', err);
                 st.textContent = 'تعذر فتح الكتاب، حاول مرة أخرى.';
                 st.style.display = 'block';
             });
         }
         function closeBookReader() {
+            bookReaderToken++;
             document.getElementById('bookReaderModal').style.display = 'none';
             document.getElementById('bookReaderPages').innerHTML = '';
             document.body.style.overflow = '';
