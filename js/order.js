@@ -61,24 +61,26 @@
         discountInput.addEventListener('input', calculateTotal);
         calculateTotal();
 
-        // 🔗 ربط نموذج البريف مع n8n بالتوازي مع Formspree
-        const orderForm = document.getElementById('orderForm') || document.querySelector('form[action*="formspree"]');
+      // 🔗 ربط نموذج البريف مع n8n بالتوازي مع Formspree
+        const orderForm = document.getElementById('orderForm');
         if (orderForm) {
             orderForm.addEventListener('submit', async function (e) {
                 e.preventDefault();
-                const submitBtn = orderForm.querySelector('button[type="submit"], input[type="submit"]');
+                const submitBtn = orderForm.querySelector('button[type="submit"]');
                 if (submitBtn) submitBtn.disabled = true;
 
                 try {
                     const n8nData = new FormData(orderForm);
-                    if (productSelect && !n8nData.has('serviceType')) {
-                        n8nData.append('serviceType', productSelect.value);
-                    }
+                    // تمرير الحقول بأسماء موحدة يقرأها n8n و Gemini مباشرة
+                    n8nData.set('clientName', orderForm.querySelector('[name="اسم_العميل"]')?.value || '');
+                    n8nData.set('serviceType', orderForm.querySelector('[name="نوع_المنتج"]')?.value || '');
+                    n8nData.set('dimensions', orderForm.querySelector('[name="المقاس"]')?.value || '');
+                    n8nData.set('notes', orderForm.querySelector('[name="البريف"]')?.value || '');
 
                     await fetch('https://n8n.mohamed-omar.com/webhook/order-brief', {
                         method: 'POST',
                         body: n8nData,
-                        signal: AbortSignal.timeout(5000)
+                        signal: AbortSignal.timeout(8000)
                     });
                 } catch (err) {
                     console.warn('n8n webhook skipped:', err);
