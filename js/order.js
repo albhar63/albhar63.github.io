@@ -61,7 +61,7 @@
         discountInput.addEventListener('input', calculateTotal);
         calculateTotal();
 
-      // 🔗 ربط نموذج البريف مع n8n بالتوازي مع Formspree
+      // 🔗 ربط نموذج البريف مع n8n بصيغة JSON بالتوازي مع Formspree
         const orderForm = document.getElementById('orderForm');
         if (orderForm) {
             orderForm.addEventListener('submit', async function (e) {
@@ -70,16 +70,24 @@
                 if (submitBtn) submitBtn.disabled = true;
 
                 try {
-                    const n8nData = new FormData(orderForm);
-                    // تمرير الحقول بأسماء موحدة يقرأها n8n و Gemini مباشرة
-                    n8nData.set('clientName', orderForm.querySelector('[name="اسم_العميل"]')?.value || '');
-                    n8nData.set('serviceType', orderForm.querySelector('[name="نوع_المنتج"]')?.value || '');
-                    n8nData.set('dimensions', orderForm.querySelector('[name="المقاس"]')?.value || '');
-                    n8nData.set('notes', orderForm.querySelector('[name="البريف"]')?.value || '');
+                    const getVal = (name) => orderForm.querySelector(`[name="${name}"]`)?.value || '';
+                    const payload = {
+                        clientName: getVal('اسم_العميل'),
+                        phone: getVal('رقم_الجوال'),
+                        company: getVal('الشركة'),
+                        email: getVal('البريد_الإلكتروني'),
+                        serviceType: getVal('نوع_المنتج'),
+                        quantity: getVal('الكمية'),
+                        paperType: getVal('نوع_الورق'),
+                        finishType: getVal('نوع_السلفان'),
+                        dimensions: getVal('المقاس'),
+                        notes: getVal('البريف')
+                    };
 
                     await fetch('https://n8n.mohamed-omar.com/webhook/order-brief', {
                         method: 'POST',
-                        body: n8nData,
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
                         signal: AbortSignal.timeout(8000)
                     });
                 } catch (err) {
