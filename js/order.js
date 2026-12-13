@@ -1,4 +1,4 @@
-        // ✨ إنشاء الجزيئات المتحركة - أكبر وأوضح
+// ✨ إنشاء الجزيئات المتحركة - أكبر وأوضح
         function createParticles() {
             const particlesContainer = document.getElementById('particles');
             const particleCount = 50;
@@ -60,7 +60,32 @@
         productSelect.addEventListener('change', calculateTotal);
         discountInput.addEventListener('input', calculateTotal);
         calculateTotal();
-    
+
+        // 🔗 ربط نموذج البريف مع n8n بالتوازي مع Formspree
+        const orderForm = document.getElementById('orderForm') || document.querySelector('form[action*="formspree"]');
+        if (orderForm) {
+            orderForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const submitBtn = orderForm.querySelector('button[type="submit"], input[type="submit"]');
+                if (submitBtn) submitBtn.disabled = true;
+
+                try {
+                    const n8nData = new FormData(orderForm);
+                    if (productSelect && !n8nData.has('serviceType')) {
+                        n8nData.append('serviceType', productSelect.value);
+                    }
+
+                    await fetch('https://n8n.mohamed-omar.com/webhook/order-brief', {
+                        method: 'POST',
+                        body: n8nData,
+                        signal: AbortSignal.timeout(5000)
+                    });
+                } catch (err) {
+                    console.warn('n8n webhook skipped:', err);
+                } finally {
+                    orderForm.submit();
+                }
+            });
+        }
 
        (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="Mp5Cq6eTe0U6Gm2zNPnZf";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
-    
