@@ -1,104 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تصفح المجلة | Mohamed Omar</title>
-    
-        <link rel="stylesheet" href="../css/magazines-viewer.css?v=8">
-  <link rel="stylesheet" href="../css/tailwind-3.4.17.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>انتقل الموقع | Mohamed Omar</title>
+<link rel="canonical" href="https://mohamed-omar.com/magazines/viewer">
+<script>
+  (() => {
+    const target = new URL("https://mohamed-omar.com/magazines/viewer");
+    target.search = window.location.search;
+    target.hash = window.location.hash;
+    if (window.location.origin !== target.origin) window.location.replace(target.href);
+  })();
+</script>
+<meta http-equiv="refresh" content="0; url=https://mohamed-omar.com/magazines/viewer">
 </head>
 <body>
-
-    <div id="loading" class="loading">
-        <div class="text-center">
-            <div class="inline-block w-16 h-16 border-4 border-cyan-400 border-t-transparent rounded-full animate-spin mb-4"></div>
-            <p class="text-cyan-400 text-2xl font-bold">جاري تحميل المجلة...</p>
-            <p id="loadingStatus" class="text-gray-400 text-sm mt-2">جاري قراءة قائمة الصفحات...</p>
-        </div>
-    </div>
-
-    <div id="errorMessage" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90">
-        <div class="error-box rounded-2xl p-8 max-w-md text-center">
-            <svg class="w-16 h-16 text-red-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-            </svg>
-            <h3 class="text-white text-xl font-bold mb-2">تعذر تحميل المجلة</h3>
-            <p id="errorText" class="text-gray-400 mb-6">حدث خطأ</p>
-            <button onclick="location.reload()" class="bg-cyan-500 hover:bg-cyan-600 text-white px-6 py-3 rounded-xl font-bold transition-colors mb-3">
-                إعادة المحاولة
-            </button>
-            <br>
-            <a href="../index.html#all-magazines-sec" class="text-cyan-400 hover:text-cyan-300">
-                العودة للموقع
-            </a>
-        </div>
-    </div>
-
-    <div class="fixed top-0 left-0 right-0 bg-gray-900/95 backdrop-blur-md border-b border-cyan-500/30 z-40 px-6 py-4">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <a href="../index.html#all-magazines-sec" class="text-cyan-400 hover:text-cyan-300 flex items-center gap-2 transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-                </svg>
-                <span class="hidden sm:inline font-bold">العودة للموقع</span>
-            </a>
-            
-            <h1 id="magazineTitle" class="text-white font-bold text-lg md:text-xl">تصفح المجلة</h1>
-            
-            <div class="flex items-center gap-3">
-                <button onclick="prevPage()" id="prevBtn" class="nav-btn text-cyan-400 p-2 rounded-lg">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                    </svg>
-                </button>
-                
-                <span id="pageIndicator" class="text-gray-300 text-sm font-mono bg-gray-800 px-4 py-2 rounded-full">
-                    1 / 1
-                </span>
-                
-                <button onclick="nextPage()" id="nextBtn" class="nav-btn text-cyan-400 p-2 rounded-lg">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <div class="book-wrapper">
-        <div class="book" id="book">
-            <div class="book-spine"></div>
-            <div class="spread-container">
-                <div class="page-display left" id="leftPage">
-                    <img src="" alt="الصفحة اليسرى">
-                </div>
-                <div class="page-display right" id="rightPage">
-                    <img src="" alt="الصفحة اليمنى">
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="fixed bottom-0 left-0 right-0 bg-gray-900/95 backdrop-blur-md border-t border-cyan-500/30 z-40 px-6 py-4">
-        <div class="max-w-3xl mx-auto flex items-center justify-center gap-4">
-            <input 
-                type="range" 
-                id="pageSlider" 
-                min="0" 
-                max="1" 
-                value="0"
-                class="w-48 sm:w-64 accent-cyan-400"
-                oninput="goToPage(this.value)"
-            >
-            <button onclick="toggleFullscreen()" class="nav-btn text-cyan-400 p-2 rounded-lg" title="ملء الشاشة">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
-                </svg>
-            </button>
-        </div>
-    </div>
-
-        <script src="../js/magazines-viewer.js?v=9"></script>
+<main>
+<h1>الموقع انتقل إلى mohamed-omar.com</h1>
+<p>لو الصفحة ما فتحتش تلقائيًا، <a href="https://mohamed-omar.com/magazines/viewer">افتح نفس الصفحة على الدومين الجديد</a>.</p>
+</main>
 </body>
 </html>

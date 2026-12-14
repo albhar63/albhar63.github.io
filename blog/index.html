@@ -1,165 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>المدوّنة | Mohamed Omar</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
-  <meta name="description" content="مقالات احترافية في التصميم البصري والهوية التجارية والتغليف والطباعة، بقلم محمد عمر | Articles on visual identity, branding and packaging by Mohamed Omar.">
-  <link rel="canonical" href="https://mohamed-omar.com/blog/">
-  <meta property="og:title" content="المدوّنة | Mohamed Omar">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mohamed-omar.com/blog/">
-    <link rel="stylesheet" href="../css/blog-index.css?v=8">
-  <link rel="stylesheet" href="../css/tailwind-3.4.17.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>انتقل الموقع | Mohamed Omar</title>
+<link rel="canonical" href="https://mohamed-omar.com/blog/">
+<script>
+  (() => {
+    const target = new URL("https://mohamed-omar.com/blog/");
+    target.search = window.location.search;
+    target.hash = window.location.hash;
+    if (window.location.origin !== target.origin) window.location.replace(target.href);
+  })();
+</script>
+<meta http-equiv="refresh" content="0; url=https://mohamed-omar.com/blog/">
 </head>
-<body class="bg-gray-900 text-gray-200 leading-relaxed">
-  
-   <canvas id="waveBg" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;"></canvas>
-  
-  <nav style="background:rgba(0,0,0,.8);position:relative;z-index:5;">
-    <div class="container mx-auto px-4 py-4 flex justify-between items-center flex-row-reverse">
-      <a href="../index.html" style="display:flex; align-items:center; gap:12px; text-decoration:none;" dir="ltr">
-        <img src="../photo_2026.jpg" alt="شعار محمد عمر" style="height:44px; width:auto; display:block; border-radius:10px;">
-        <div class="text-left">
-          <div class="text-white text-xl font-bold whitespace-nowrap px-4 py-2 rounded bg-gray-800 shadow-md">محمد عمر</div>
-          <div class="text-sm text-cyan-200 mt-1" style="font-family:'Inter',sans-serif;">Mohamed Omar</div>
-        </div>
-      </a>
-      <a href="../index.html" class="text-white hover:text-cyan-300">الرئيسية</a>
-    </div>
-  </nav>
-
-  <header class="text-center py-16 px-4">
-    <div class="bg-gray-800 border-2 border-cyan-400 rounded-2xl inline-block px-8 py-4 mb-6">
-      <h1 class="text-3xl md:text-4xl font-bold text-cyan-300">المدوّنة</h1>
-    </div>
-    <p class="text-lg max-w-2xl mx-auto text-gray-300">
-      مقالات احترافية في التصميم البصري، الهوية التجارية، البراندنج، والتغليف.
-    </p>
-  </header>
-
-  <div id="jump"><a href="#ar">العربية</a><a href="#en">English</a></div>
-  <!-- مقالات ثنائية العمود -->
-  <main class="max-w-6xl mx-auto px-4 pb-16">
-    <div class="flex flex-col md:flex-row gap-12">
-
-      <!-- العمود الأيمن: العربية -->
-      <section class="md:w-1/2" id="ar">
-        <h2 class="text-2xl font-bold mb-6 text-cyan-400 text-right">العربية</h2>
-        <div id="dyn-ar"></div>
-
-        <article class="mb-8 pb-6 border-b border-gray-800">
-          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
-            <h3 class="text-xl">تصميم الشعار: بين البساطة والهوية</h3>
-          </div>
-          <p class="text-lg mb-4 text-right">استراتيجيات تصميم شعارات تدوم لعقود، مع دراسات حالة من مشاريع حقيقية.</p>
-          <a href="ar/logo-design.html" class="inline-block font-bold text-cyan-400 hover:underline">اقرأ أكثر →</a>
-        </article>
-
-        <article class="mb-8 pb-6 border-b border-gray-800">
-          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
-            <h3 class="text-xl">الهوية البصرية: لغة العلامة التجارية</h3>
-          </div>
-          <p class="text-lg mb-4 text-right">كيف تبني نظامًا بصريًّا متماسكًا يتحدث باسم علامتك دون كلمات.</p>
-          <a href="ar/visual-identity.html" class="inline-block font-bold text-cyan-400 hover:underline">اقرأ أكثر →</a>
-        </article>
-
-        <article class="mb-8 pb-6 border-b border-gray-800">
-          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
-            <h3 class="text-xl">تصميم محتوى السوشيال ميديا</h3>
-          </div>
-          <p class="text-lg mb-4 text-right">من الاستراتيجية إلى التنفيذ: كيف تصنع محتوى بصري يجذب ويبقى.</p>
-          <a href="ar/social-media-design.html" class="inline-block font-bold text-cyan-400 hover:underline">اقرأ أكثر →</a>
-        </article>
-
-        <article class="mb-8 pb-6 border-b border-gray-800">
-          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
-            <h3 class="text-xl">تغليف المنتجات: الصندوق الأول للعلامة</h3>
-          </div>
-          <p class="text-lg mb-4 text-right">كيف يصبح التغليف جزءًا من تجربة العميل وليس مجرد غطاء.</p>
-          <a href="ar/product-packaging.html" class="inline-block font-bold text-cyan-400 hover:underline">اقرأ أكثر →</a>
-        </article>
-
-        <article class="mb-8 pb-6 border-b border-gray-800">
-          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
-            <h3 class="text-xl">الهوية للبزنس الناشئ</h3>
-          </div>
-          <p class="text-lg mb-4 text-right">دليل المصمم لمساعدة الشركات الناشئة على الظهور بقوة منذ اليوم الأول.</p>
-          <a href="ar/branding-for-startups.html" class="inline-block font-bold text-cyan-400 hover:underline">اقرأ أكثر →</a>
-        </article>
-
-        <article class="mb-8 pb-6 border-b border-gray-800">
-          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
-            <h3 class="text-xl">الطباعة والتطبيقات الورقية</h3>
-          </div>
-          <p class="text-lg mb-4 text-right">من الكروت الشخصية إلى الكتالوجات: فن التصميم للعالم الملموس.</p>
-          <a href="ar/print-stationery.html" class="inline-block font-bold text-cyan-400 hover:underline">اقرأ أكثر →</a>
-        </article>
-      </section>
-
-      <!-- العمود الأيسر: الإنجليزية -->
-      <section class="md:w-1/2" dir="ltr" id="en">
-        <h2 class="text-2xl font-bold mb-6 text-cyan-400 text-left">English</h2>
-        <div id="dyn-en"></div>
-
-        <article class="mb-8 pb-6 border-b border-gray-800">
-          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
-            <h3 class="text-xl">Logo Design: Simplicity & Identity</h3>
-          </div>
-          <p class="text-lg mb-4 text-left">Timeless logo strategies with real client case studies.</p>
-          <a href="en/logo-design.html" class="inline-block font-bold text-cyan-400 hover:underline">Read more →</a>
-        </article>
-
-        <article class="mb-8 pb-6 border-b border-gray-800">
-          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
-            <h3 class="text-xl">Visual Identity: The Brand’s Visual Language</h3>
-          </div>
-          <p class="text-lg mb-4 text-left">How to build a cohesive visual system that speaks for your brand.</p>
-          <a href="en/visual-identity.html" class="inline-block font-bold text-cyan-400 hover:underline">Read more →</a>
-        </article>
-
-        <article class="mb-8 pb-6 border-b border-gray-800">
-          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
-            <h3 class="text-xl">Social Media Design</h3>
-          </div>
-          <p class="text-lg mb-4 text-left">From strategy to execution: creating visual content that engages and lasts.</p>
-          <a href="en/social-media-design.html" class="inline-block font-bold text-cyan-400 hover:underline">Read more →</a>
-        </article>
-
-        <article class="mb-8 pb-6 border-b border-gray-800">
-          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
-            <h3 class="text-xl">Product Packaging: The First Brand Touchpoint</h3>
-          </div>
-          <p class="text-lg mb-4 text-left">How packaging becomes part of the customer experience, not just a cover.</p>
-          <a href="en/product-packaging.html" class="inline-block font-bold text-cyan-400 hover:underline">Read more →</a>
-        </article>
-
-        <article class="mb-8 pb-6 border-b border-gray-800">
-          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
-            <h3 class="text-xl">Branding for Startups</h3>
-          </div>
-          <p class="text-lg mb-4 text-left">A designer’s guide to helping startups launch with visual confidence.</p>
-          <a href="en/branding-for-startups.html" class="inline-block font-bold text-cyan-400 hover:underline">Read more →</a>
-        </article>
-
-        <article class="mb-8 pb-6 border-b border-gray-800">
-          <div class="bg-cyan-400 text-black font-bold rounded-lg inline-block px-4 py-2 mb-3">
-            <h3 class="text-xl">Print & Stationery Design</h3>
-          </div>
-          <p class="text-lg mb-4 text-left">From business cards to catalogs: the art of tangible design.</p>
-          <a href="en/print-stationery.html" class="inline-block font-bold text-cyan-400 hover:underline">Read more →</a>
-        </article>
-      </section>
-
-    </div>
-  </main>
-
-  <div class="text-center pb-10">
-    <a href="../index.html" class="text-cyan-400 hover:underline font-medium">← العودة إلى الموقع</a>
-  </div>
-<script src="posts/parser.js"></script>
-
-<script src="../js/blog-index.js?v=8"></script>
+<body>
+<main>
+<h1>الموقع انتقل إلى mohamed-omar.com</h1>
+<p>لو الصفحة ما فتحتش تلقائيًا، <a href="https://mohamed-omar.com/blog/">افتح نفس الصفحة على الدومين الجديد</a>.</p>
+</main>
 </body>
 </html>

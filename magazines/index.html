@@ -1,99 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مكتبة المجلات | محمد عمر</title>
-    <link rel="stylesheet" href="../css/magazines-index.css?v=8">
-  <link rel="stylesheet" href="../css/tailwind-3.4.17.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>انتقل الموقع | Mohamed Omar</title>
+<link rel="canonical" href="https://mohamed-omar.com/magazines/">
+<script>
+  (() => {
+    const target = new URL("https://mohamed-omar.com/magazines/");
+    target.search = window.location.search;
+    target.hash = window.location.hash;
+    if (window.location.origin !== target.origin) window.location.replace(target.href);
+  })();
+</script>
+<meta http-equiv="refresh" content="0; url=https://mohamed-omar.com/magazines/">
 </head>
-<body class="py-12 px-4">
-   <canvas id="waveBg" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;"></canvas>
-  <!-- زر العودة -->
-  <div class="text-center mb-8">
-    <a href="../index.html" class="inline-block bg-cyan-600 hover:bg-cyan-500 text-white px-6 py-3 rounded-full font-bold">
-      ← العودة إلى الرئيسية
-    </a>
-  </div>
-
-  <!-- العنوان -->
-  <div class="text-center mb-12">
-    <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
-      مكتبة المجلات الرقمية
-    </h1>
-    <p class="text-gray-300 mt-4 max-w-2xl mx-auto">
-      اضغط على أي مجلّة لاستكشافها كما لو كنت تقلب صفحات كتاب ورقي.
-    </p>
-  </div>
-
-  <!-- رف 1: 5 مجلات -->
-  <div class="shelf mb-12">المجلات الأولى</div>
-  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 max-w-6xl mx-auto">
-    <div class="book cursor-pointer" onclick="openMagazine('sun-kids')">
-      <img src="../covers/sun-kids/222.jpg" alt="شمس الطفولة" class="w-full rounded-lg">
-      <p>شمس الطفولة</p>
-    </div>
-    <div class="book cursor-pointer" onclick="openMagazine('egyptian-museum')">
-      <img src="../covers/egyptian-museum/22.jpg" alt="المتحف المصري الكبير" class="w-full rounded-lg">
-      <p>المتحف المصري</p>
-    </div>
-    <div class="book cursor-pointer" onclick="openMagazine('fashico')">
-      <img src="../covers/fashion/fisging.jpg" alt="فاشن" class="w-full rounded-lg">
-      <p>فاشن</p>
-    </div>
-    <div class="book cursor-pointer" onclick="openMagazine('packaging')">
-      <img src="../covers/packaging/1.jpg" alt="تغليف منتجات" class="w-full rounded-lg">
-      <p>تغليف منتجات</p>
-    </div>
-    <div class="book cursor-pointer" onclick="openMagazine('portfolpo')">
-      <img src="../covers/portfoli/22.jpg" alt="أعمالي المختارة" class="w-full rounded-lg">
-      <p>أعمالي المختارة</p>
-    </div>
-  </div>
-
-  <!-- رف 2: 5 مجلات -->
-  <div class="shelf mb-12 mt-12">المجلات الثانية</div>
-  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 max-w-6xl mx-auto">
-    <div class="book cursor-pointer" onclick="openMagazine('branding')">
-      <img src="../covers/branding.jpg" alt="هويات بصرية" class="w-full rounded-lg">
-      <p>هويات بصرية</p>
-    </div>
-    <div class="book cursor-pointer" onclick="openMagazine('social-media')">
-      <img src="../covers/social-media.jpg" alt="محتوى السوشيال ميديا" class="w-full rounded-lg">
-      <p>سوشيال ميديا</p>
-    </div>
-    <div class="book cursor-pointer" onclick="openMagazine('poster')">
-      <img src="../covers/poster.jpg" alt="بوستر" class="w-full rounded-lg">
-      <p>بوستر</p>
-    </div>
-    <div class="book cursor-pointer" onclick="openMagazine('logo')">
-      <img src="../covers/logo.jpg" alt="تصميم شعار" class="w-full rounded-lg">
-      <p>تصميم شعار</p>
-    </div>
-    <div class="book cursor-pointer" onclick="openMagazine('ui-ux')">
-      <img src="../covers/ui-ux.jpg" alt="واجهة تطبيق" class="w-full rounded-lg">
-      <p>واجهة تطبيق</p>
-    </div>
-  </div>
-
-  <!-- عارض المجلة -->
-  <div id="viewer">
-    <div id="book-view">
-      <div class="book-page" id="left-page">
-        <img id="img-left" src="" alt="">
-      </div>
-      <div class="book-page" id="right-page">
-        <img id="img-right" src="" alt="">
-      </div>
-    </div>
-    <div id="controls">
-      <button class="btn" onclick="prevPage()">‹ السابق</button>
-      <button class="btn btn-close" onclick="closeViewer()">إغلاق</button>
-      <button class="btn" onclick="nextPage()">التالي ›</button>
-    </div>
-  </div>
-
-  
-    <script src="../js/magazines-index.js?v=8"></script>
+<body>
+<main>
+<h1>الموقع انتقل إلى mohamed-omar.com</h1>
+<p>لو الصفحة ما فتحتش تلقائيًا، <a href="https://mohamed-omar.com/magazines/">افتح نفس الصفحة على الدومين الجديد</a>.</p>
+</main>
 </body>
 </html>
