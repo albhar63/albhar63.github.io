@@ -25,13 +25,13 @@
         }
 
         function openBookGate(bookLink, bookName, action) {
+            gateBookLink = bookLink;
+            gateBookTitle = bookName;
+            gateBookAction = action;
             if (gateIsUnlocked()) {
                 gateDeliver(bookLink, action);
                 return;
             }
-            gateBookLink = bookLink;
-            gateBookTitle = bookName;
-            gateBookAction = action;
             gateSubscribedAt = 0;
             if (gateUnlockTimer) { clearInterval(gateUnlockTimer); gateUnlockTimer = null; }
 
@@ -137,79 +137,173 @@
         /* قارئ الكتب داخل الصفحة (بدون زر تحميل) | In-page read-only book viewer */
         var pdfjsLoading = null;
         var bookReaderToken = 0;
+        var bookReaderSession = null;
+        // Keep PDF.js, the worker and fonts on this site so Cloudflare's CSP remains strict.
+        var bookPdfAssets = new URL('js/vendor/pdfjs-6.5.438/', document.baseURI);
         function loadPdfJs() {
-            if (window.pdfjsLib) return Promise.resolve();
             if (pdfjsLoading) return pdfjsLoading;
-            pdfjsLoading = new Promise(function(resolve, reject) {
-                var sc = document.createElement('script');
-                sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-                sc.onload = function() {
-                    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-                    resolve();
-                };
-                sc.onerror = function() { pdfjsLoading = null; reject(); };
-                document.head.appendChild(sc);
+            pdfjsLoading = import(new URL('pdf.min.mjs', bookPdfAssets).href).then(function(lib) {
+                lib.GlobalWorkerOptions.workerSrc = new URL('pdf.worker.min.mjs', bookPdfAssets).href;
+                return lib;
+            }).catch(function(error) {
+                pdfjsLoading = null;
+                throw error;
             });
             return pdfjsLoading;
         }
+        // Use one static bundle for packed CMaps so GitHub's web uploader can take the whole fix.
+        var bookCMaps = null;
+        class BookBinaryDataFactory {
+            constructor(urls) {
+                this.urls = urls;
+            }
+            async fetch({ kind, filename }) {
+                if (!/^[A-Za-z0-9_.-]+$/.test(filename) || filename === '.' || filename === '..') {
+                    throw new Error('Invalid PDF asset name');
+                }
+                if (kind === 'cMapUrl') {
+                    if (!bookCMaps) {
+                        bookCMaps = fetch(new URL('bundle.json', this.urls.cMapUrl)).then(function(response) {
+                            if (!response.ok) throw new Error('PDF character map bundle is unavailable');
+                            return response.json();
+                        }).catch(function(error) {
+                            bookCMaps = null;
+                            throw error;
+                        });
+                    }
+                    var maps = await bookCMaps;
+                    if (!Object.hasOwn(maps, filename)) throw new Error('Missing PDF character map');
+                    return Uint8Array.from(atob(maps[filename]), function(ch) { return ch.charCodeAt(0); });
+                }
+                if (kind !== 'standardFontDataUrl' && kind !== 'wasmUrl') throw new Error('Unexpected PDF asset type');
+                var response = await fetch(new URL(filename, this.urls[kind]));
+                if (!response.ok) throw new Error('PDF asset is unavailable');
+                return new Uint8Array(await response.arrayBuffer());
+            }
+        }
         function openBookReader(url, title) {
+            releaseBookReader();
             var token = ++bookReaderToken;
+            var session = { load: null, observer: null, slots: [] };
+            bookReaderSession = session;
             var m = document.getElementById('bookReaderModal');
             var pages = document.getElementById('bookReaderPages');
             var st = document.getElementById('bookReaderStatus');
             document.getElementById('bookReaderTitle').textContent = title || '';
             pages.innerHTML = '';
+            pages.scrollTop = 0;
             st.textContent = 'جاري تحميل الكتاب...';
             st.style.display = 'block';
             m.style.display = 'flex';
             document.body.style.overflow = 'hidden';
-            loadPdfJs().then(function() {
-                return pdfjsLib.getDocument({
+            loadPdfJs().then(function(lib) {
+                if (token !== bookReaderToken) return null;
+                session.load = lib.getDocument({
                     url: url,
-                    cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',
+                    cMapUrl: new URL('cmaps/', bookPdfAssets).href,
                     cMapPacked: true,
-                    standardFontDataUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/standard_fonts/',
+                    BinaryDataFactory: BookBinaryDataFactory,
+                    useWorkerFetch: false,
+                    standardFontDataUrl: new URL('standard_fonts/', bookPdfAssets).href,
+                    iccUrl: new URL('iccs/', bookPdfAssets).href,
+                    wasmUrl: new URL('wasm/', bookPdfAssets).href,
+                    useWasm: false,
+                    isEvalSupported: false,
                     disableFontFace: true
-                }).promise;
-            }).then(function(pdf) {
+                });
+                return session.load.promise;
+            }).then(async function(pdf) {
+                if (!pdf || token !== bookReaderToken) return;
+                var firstPage = await pdf.getPage(1);
                 if (token !== bookReaderToken) return;
-                st.style.display = 'none';
-                var chain = Promise.resolve();
-                for (var n = 1; n <= pdf.numPages; n++) {
-                    (function(num) {
-                        chain = chain.then(function() {
-                            if (token !== bookReaderToken) return null;
-                            return pdf.getPage(num).then(function(page) {
-                                if (token !== bookReaderToken) return;
-                                var avail = pages.clientWidth || (pages.parentElement && pages.parentElement.clientWidth) || window.innerWidth;
-                                var w = Math.min(avail - 16, 900);
-                                if (!(w > 100)) w = Math.min(window.innerWidth - 16, 900);
-                                var base = page.getViewport({ scale: 1 });
-                                var scale = (w / base.width);
-                                var ratio = window.devicePixelRatio || 1;
-                                var vp = page.getViewport({ scale: scale * ratio });
-                                var c = document.createElement('canvas');
-                                c.width = vp.width; c.height = vp.height;
-                                c.style.width = (vp.width / ratio) + 'px';
-                                c.style.height = (vp.height / ratio) + 'px';
-                                c.style.display = 'block';
-                                c.style.margin = '0 auto 12px';
-                                c.style.background = '#fff';
-                                pages.appendChild(c);
-                                return page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-                            });
-                        });
-                    })(n);
+                var first = firstPage.getViewport({ scale: 1 });
+                var estimatedRatio = first.width + ' / ' + first.height;
+
+                async function renderSlot(slot) {
+                    var job = ++slot.job;
+                    function current() {
+                        return token === bookReaderToken && slot.job === job && slot.near;
+                    }
+                    try {
+                        var page = slot.number === 1 ? firstPage : await pdf.getPage(slot.number);
+                        if (!current()) return;
+                        var base = page.getViewport({ scale: 1 });
+                        slot.element.style.aspectRatio = base.width + ' / ' + base.height;
+                        var width = slot.element.clientWidth;
+                        if (!width) return;
+                        var scale = Math.min(window.devicePixelRatio || 1, 2) * width / base.width;
+                        var vp = page.getViewport({ scale: scale });
+                        var canvas = document.createElement('canvas');
+                        canvas.width = Math.ceil(vp.width);
+                        canvas.height = Math.ceil(vp.height);
+                        canvas.style.cssText = 'display:block;width:100%;height:100%;';
+                        var task = page.render({ canvasContext: canvas.getContext('2d'), viewport: vp });
+                        slot.task = task;
+                        try {
+                            await task.promise;
+                            if (current()) slot.element.replaceChildren(canvas);
+                            else canvas.width = canvas.height = 0;
+                        } finally {
+                            if (slot.task === task) slot.task = null;
+                        }
+                    } catch (error) {
+                        if (!current()) return;
+                        console.error('Book page error:', error);
+                        var message = document.createElement('span');
+                        message.textContent = 'تعذر عرض الصفحة ' + slot.number;
+                        message.style.cssText = 'display:block;padding:12px;color:#111;';
+                        slot.element.replaceChildren(message);
+                    }
                 }
-                return chain;
+
+                session.observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        var slot = session.slots[Number(entry.target.dataset.pageNumber) - 1];
+                        if (!slot || slot.near === entry.isIntersecting) return;
+                        slot.near = entry.isIntersecting;
+                        if (slot.near) renderSlot(slot);
+                        else clearBookPage(slot);
+                    });
+                }, { root: pages, rootMargin: '700px 0px' });
+                var fragment = document.createDocumentFragment();
+                for (var n = 1; n <= pdf.numPages; n++) {
+                    var element = document.createElement('div');
+                    element.dataset.pageNumber = n;
+                    element.setAttribute('role', 'img');
+                    element.setAttribute('aria-label', 'الصفحة ' + n);
+                    element.style.cssText = 'width:100%;max-width:900px;margin:0 auto 12px;background:#fff;';
+                    element.style.aspectRatio = estimatedRatio;
+                    session.slots.push({ number: n, element: element, near: false, job: 0, task: null });
+                    fragment.appendChild(element);
+                }
+                pages.appendChild(fragment);
+                session.slots.forEach(function(slot) { session.observer.observe(slot.element); });
+                st.style.display = 'none';
             }).catch(function(err) {
+                if (token !== bookReaderToken) return;
                 console.error('Book reader error:', err);
                 st.textContent = 'تعذر فتح الكتاب، حاول مرة أخرى.';
                 st.style.display = 'block';
             });
         }
+        function clearBookPage(slot) {
+            slot.job++;
+            if (slot.task) slot.task.cancel();
+            var canvas = slot.element.querySelector('canvas');
+            if (canvas) canvas.width = canvas.height = 0;
+            slot.element.replaceChildren();
+        }
+        function releaseBookReader() {
+            if (!bookReaderSession) return;
+            var session = bookReaderSession;
+            bookReaderSession = null;
+            if (session.observer) session.observer.disconnect();
+            session.slots.forEach(clearBookPage);
+            if (session.load) session.load.destroy().catch(function() {});
+        }
         function closeBookReader() {
             bookReaderToken++;
+            releaseBookReader();
             document.getElementById('bookReaderModal').style.display = 'none';
             document.getElementById('bookReaderPages').innerHTML = '';
             document.body.style.overflow = '';
